@@ -1,1 +1,0 @@
-[BREW wiki](https://github.com/FoelliX/BREW/wiki)
