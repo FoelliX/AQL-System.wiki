@@ -1,13 +1,13 @@
 # Menu
-* **[AQL](AQL/AQL)**
-    * [Questions](AQL/Questions)
-    * [Answers](AQL/Answers)
+* **[AQL](AQL)**
+    * [Questions](Questions)
+    * [Answers](Answers)
 ---
-* **[AQL-System](AQL-System/AQL-System)**
-    * [Runthrough](AQL-System/Runthrough)
-    * [Launch parameters](AQL-System/Launch_parameters)
-    * [Configuration](AQL-System/Configuration)
-    * [Query execution](AQL-System/Query_execution)
-    * [Add your tools](AQL-System/Add_tools)
+* **[AQL-System](AQL-System)**
+    * [Runthrough](Runthrough)
+    * [Launch parameters](Launch_parameters)
+    * [Configuration](Configuration)
+    * [Query execution](Query_execution)
+    * [Add your tools](Add_tools)
 ---
 * **[FAQ](FAQ)**
