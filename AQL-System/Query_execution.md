@@ -1,4 +1,4 @@
-# Executing query
+﻿# Query Execution
 
 AQL Query can be executed via
 - CLI
