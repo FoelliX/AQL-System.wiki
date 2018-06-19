@@ -127,7 +127,7 @@ The name-value-pair (*complete = true*) representing this attribute refers to th
 The following figure shows an AQL-Answer in a graphical way.
 Such graphs can be generated with the AQL-System on the basis of an AQL-Answer .xml file.
 
-![Example overview](../images/example_connected.png)
+![Example overview](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/example_connected.png)
 
 The blue nodes and edges on the bottom represent the different flows.
 The green and red ones represent the intentsinks and -sources.

@@ -21,7 +21,7 @@ java -jar /path/to/AQL-System-1.1.1.jar -query ”Flows IN App('A.apk') ?”
 java -jar /path/to/AQL-System-1.1.1.jar -gui
 ```
 - Then switch to the editor tab:  
-![editor](../images/editor.png)
+![editor](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/editor.png)
 - Type in an AQL-Query inside the editor window:
 ```bash
 Flows IN App('A.apk') ?
@@ -29,7 +29,7 @@ Flows IN App('A.apk') ?
 - Click "Run" *(Green play button at the right in the toolbar)*.
 - Wait for the AQL-System to compute the answer
 - To view AQL answer, switch to viewer tab  
-![viewer](../images/viewer.png)
+![viewer](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/viewer.png)
 - AQL answers are provided in two views:
 	- textual view: Allows to view and edit the .xml file representing the AQL-Answer.
 	- graphical view: Shows the flows, permissions, intent-sources and -sinks in a single graph.

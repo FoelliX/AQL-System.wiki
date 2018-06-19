@@ -68,5 +68,5 @@ Flows IN App('/path/to/DirectLeak1.apk') ?
 ```
 12. Click on *Ask query* *(Green play button on the right in the toolbar)*.
 13. Wait for Amandroid to finish its execution.
-14. View the AQL-Answers in "Viewer" tab (More information about AQL-Answer can be found: [here](Answers))  
-![viewer](../images/viewer.png)
+14. View the AQL-Answers in "Viewer" tab (More information about AQL-Answers can be found: [here](Answers))  
+![viewer](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/viewer.png)
