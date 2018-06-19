@@ -237,7 +237,7 @@ java -jar AQL-System-1.1.1 -cw
 The screenshot below shows the Config Wizard.
 All elements explained before can easily be edited here as well.
 
-![Screenshot of the Configuration Wizard](../images/configWizard.png)
+[![Screenshot of the Configuration Wizard](configWizard)](configWizard)
 
 - The environmental properties can be defined at **1.**
 - New tools of any kind can be added at **2.**
