@@ -1,14 +1,15 @@
 # The Android App Analysis Query Language - System (AQL-System)
 
-## Description
-under construction...
+The [AQL](AQL) consists of two main parts, namely AQL-Queries (compositions of [AQL-Questions](Questions)) and [AQL-Answers](Answers).
+The AQL-System takes AQL-Queries as input and outputs AQL-Answers.
 
 ## Tutorials
-[Runthrough](AQL-System/Runthrough)  
-[Launch parameters](AQL-System/Launch_parameters)  
-[Configuration](AQL-System/Configuration)  
-[Query execution](AQL-System/Query_execution)  
-[Add your tools](AQL-System/Add_tools)
+[Runthrough](Runthrough)  
+[Install & Compile](Install_Compile)  
+[Launch parameters](Launch_parameters)  
+[Configuration](Configuration)  
+[Query execution](Query_execution)  
+[Add your tools](Add_tools)
 
 ---
 

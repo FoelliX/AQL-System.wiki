@@ -1,40 +1,36 @@
 # Add tools
 
-List of existing converters:
-- PAndA2
-- FlowDroid
-- FlowDroid2
-- IccTA
-- IC3
-- DidFail
-- Amandroid
-- DIALDroid
-- DroidSafe
+In order to add a new analysis tool, preprocessor or operator to the AQL-System, its the configuration has to be adapted (See the [configuration tutorial](Configuration)).
+Adding an analysis tool may require a new converter to be added as well.
+To do so, three options are available:
 
-## Add to configuration
+## 1. Existing Converter
+If one of the converters implemented in the AQL-System fits your needs.
+You just have to assign the associated toolname in the configuration.
+Currently the following converters are available:
+  - Amandroid
+  - DIALDroid *(If you plan to use this converter, please adapt `data/converter/dialdroid_config.properties`)*
+  - DidFail
+  - DroidSafe
+  - FlowDroid
+  - FlowDroid2 (> version 2.5.0)
+  - IC3
+  - IccTA
+  - PAndA<sup>2</sup>
 
-To add the tools to AQLSystem, configuration file should be modified. All tags are described [here](Configuration).
-
-Example of setup (DIALDroid):
-To setup converters that require access to database, configuration file with parameters should be modified.
-To setup DIALDroid, first go to `data/converter/dialdroid_config.txt`
-Then change data in the file according to your data.
-
-## Implement and add the converter
-- in AQL-System's source code
-
-To add another converter to AQL, go to `de.foellix.aql.converter`
-Open `ConvertreRegistry.java`
-Add your converter in the constructor in the following form
+## 2. Add new converter (internal)
+Implement your own converter and compile the AQL-System on your own (See the [install & compile tutorial](Install_Compile)).
+  1. Include your converter by implementing the interface `IConverter`
+  2. Add it to the `ConverterRegistry` inside the `de.foellix.aql.converter` package by adding the following line *(after Line 34 in [ConverterRegistry.java](https://github.com/FoelliX/AQL-System/blob/master/src/de/foellix/aql/converter/ConverterRegistry.java))*:
 ```java
-this.map.put("name of target tool".toLowerCase(), new NameOfTheConverter());
+this.map.put("AwesomeDroid".toLowerCase(), new AwesomeDroidConverter());
 ```
+(In this example `AwesomeDroid` refers to the toolname of the tool you want to add, which is defined in the configuration. The associated converter is `AwesomeDroidConverter`.)
 
-- external converter
-
-Click "Help" -> "ConfigWizard"
-
-Click "Add" and specify type of tool to add
-In tab "Overview" you can specify parameters of tool such as name, version etc. 
-Otherwise, you can specify them in "XML" tab manually. Parameters are described [here](Configuration).
-
+## 3. Add new converter (external)
+1. Develop your own converter...
+  - taking the result file of the tool you want to add as input
+  - and generating an AQL-Answer as output.
+2. Specify this converter in the configuration (See the [configuration tutorial](Configuration)).
+  - Make sure to assign the toolname of all tools, for which the converter should be used, in `<questions>`.  
+  (e.g. `<questions>AwesomeDroid1, AwesomeDroid2</questions>`)

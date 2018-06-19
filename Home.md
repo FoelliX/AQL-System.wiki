@@ -2,5 +2,5 @@
 	<img src="https://raw.githubusercontent.com/FoelliX/AQL-System/master/logo.png" />
 </p>
 
-# AQL-System wiki
-Currently under construction!
+# Welcome to the AQL-System wiki
+Use the menu on the right hand side to access tutorials considering the **AQL** and its associated **AQL-System**.

@@ -1,3 +1,3 @@
 # FAQ
 
-under construction...
+No questions, yet!

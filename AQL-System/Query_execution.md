@@ -1,81 +1,35 @@
-﻿# Query Execution
+# Query Execution
 
-AQL Query can be executed via
-- CLI
-- GUI
+An AQL-Query can be executed using the AQL-System via
+- a command line interface  
+OR
+- a graphical user interface
 
-## CLI
+Anyway it has to be configured first (see the [configuration tutorial](Configuration)).
 
-To execute qury via command line, launch AQL-System `java -jar AQLSystem.jar` with tags `-query` or `-q` that assigns query, `-output` or `-o` that  specifies the file with answer.
+## Command Line Interface (CLI)
+To execute a query via command line, launch the AQL-System `java -jar AQL-System-1.1.1.jar` with the `-query` parameter and provide a query.
+The following example issues a query that asks for Flows inside one app (`A.apk`):
 
-```sh
- java -jar /path/to/AQLSystem.jar -query ”Flows IN App('DirectLeak1.apk')?” -output ”result.xml”
+```bash
+java -jar /path/to/AQL-System-1.1.1.jar -query ”Flows IN App('A.apk') ?”
 ```
 
-## GUI
-To execute Query via GUI, launch AQL -> switch to editor tab
-Create AQL query and click "Run"
-
+## Graphical User Interface (GUI)
+- To execute a query via the GUI, launch it first:
+```bash
+java -jar /path/to/AQL-System-1.1.1.jar -gui
 ```
-Flows IN App('DirectLeak1.apk')?
+- Then switch to the editor tab:  
+![editor](../images/editor.png)
+- Type in an AQL-Query inside the editor window:
+```bash
+Flows IN App('A.apk') ?
 ```
-
-To view AQL answer, switch to editor tab
-
-AQL answers are provided in two views:
-- textual view: allows to view and edit .xml file representing AQL answer
-- graphical view: shows the flows, permissions, intent-sources and -sinks in a single graph
-
-### Textual view (xml)
-
-Tag `<reference type="from">` specifies the start of the flow (getDeviceId())
-
-Tag `<reference type="to">` specifies the end of the flow (sendTextMessage())
-
-```xml 
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<answer>
-    <flows>
-        <flow>
-            <reference type="from">
-                <statement>
-                    <statementfull>$r5 = virtualinvoke $r3.&lt;android.telephony.TelephonyManager: java.lang.String getDeviceId()&gt;()</statementfull>
-                    <statementgeneric>android.telephony.TelephonyManager: java.lang.String getDeviceId()</statementgeneric>
-                </statement>
-                <method>&lt;de.ecspride.MainActivity: void onCreate(android.os.Bundle)&gt;</method>
-                <classname>de.ecspride.MainActivity</classname>
-                <app>
-                    <file>/home/DroidBench30/benchmark/apks/AndroidSpecific/DirectLeak1.apk</file>
-                    <hashes>
-                        ...
-                    </hashes>
-                </app>
-            </reference>
-            <reference type="to">
-                <statement>
-                    <statementfull>virtualinvoke $r4.&lt;android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)&gt;("+49 1234", null, $r5, null, null)</statementfull>
-                    <statementgeneric>android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)</statementgeneric>
-                    <parameters>
-                        <parameter>
-                            ...
-                        </parameter>
-                    </parameters>
-                </statement>
-                <method>&lt;de.ecspride.MainActivity: void onCreate(android.os.Bundle)&gt;</method>
-                <classname>de.ecspride.MainActivity</classname>
-                <app>
-                    <file>/home/DroidBench30/benchmark/apks/AndroidSpecific/DirectLeak1.apk</file>
-                    <hashes>
-                        ...
-                    </hashes>
-                </app>
-            </reference>
-        </flow>
-    </flows>
-</answer>
-```
-### Graphical view
-AQL-Answers can be represented in form of a graph, where arrow specifies the flow from source to sink.
-
-![Graphical view](../images/graphView.png)
-
+- Click "Run" *(Green play button at the right in the toolbar)*.
+- Wait for the AQL-System to compute the answer
+- To view AQL answer, switch to viewer tab  
+![viewer](../images/viewer.png)
+- AQL answers are provided in two views:
+	- textual view: Allows to view and edit the .xml file representing the AQL-Answer.
+	- graphical view: Shows the flows, permissions, intent-sources and -sinks in a single graph.
