@@ -136,6 +136,7 @@ In the above example only one keyword is assigned (`TEST`).
 ```
 Operators are specified the same way as analysis tools with a few exceptions:
 - The variables which can be used in `<path>`, `<run>` and `<result>` are:
+
 | Variable 				| Meaning 																				|
 | --------------------- | ------------------------------------------------------------------------------------- |
 | %ANSWERS% 			| Input AQL-Answer files separated by " "												|
@@ -161,6 +162,7 @@ Operators are specified the same way as analysis tools with a few exceptions:
 ```
 Converters again are specified the same way as analysis tools with some exceptions:
 - One additional variable can be used in `<path>` and `<run>`:
+
 | Variable 				| Meaning 										|
 | --------------------- | --------------------------------------------- |
 | %RESULT_FILE%			| Result file of the associated analysis tool	|
