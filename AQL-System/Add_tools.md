@@ -1,12 +1,12 @@
 # Add tools
 
-In order to add a new analysis tool, preprocessor or operator to the AQL-System, its the configuration has to be adapted (See the [configuration tutorial](Configuration)).
+In order to add a new analysis tool, preprocessor or operator to the AQL-System, its configuration has to be adapted (See the [configuration tutorial](Configuration)).
 Adding an analysis tool may require a new converter to be added as well.
 To do so, three options are available:
 
 ## 1. Existing Converter
 If one of the converters implemented in the AQL-System fits your needs.
-You just have to assign the associated toolname in the configuration.
+You just have to assign the associated toolname for the analysis tool in the configuration.
 Currently the following converters are available:
   - Amandroid
   - DIALDroid *(If you plan to use this converter, please adapt `data/converter/dialdroid_config.properties`)*

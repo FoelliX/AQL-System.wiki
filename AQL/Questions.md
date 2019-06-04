@@ -5,7 +5,7 @@ AQL-Queries represent compositions of AQL-Questions combined by AQL-Operators.
 
 ## Structure
 All possible AQL-Queries are defined by this [grammar](Grammar).
-In general a Query consists of one or more questions possibly connected by AQL-Operators.
+In general, a query consists of one or more questions possibly connected by AQL-Operators.
 A question in turn exist of an analysis subject and a target description.
 
 ### Analysis Subject
@@ -13,9 +13,9 @@ Each question can ask for one of the following analysis subjects:
 - `Flows`: A flow symbolizes the transfer of information from one program location to another. To describe such a flow, these two locations have to be specified
 - `Intents`: Intents are used for inter-component communication, where one component sends an intent to another component. In case of an explicit intent the receiver can be identified by a component reference. But in case of an implicit intent the receiver needs to be recognized through the information triple action, category and data
 - `IntentFilters`: Specifies the types of intents that an activity, service, or broadcast receiver can respond to
-- `IntentSinks`: Intent-sinks are special intents, so they can be described in the same way intents can be described. However, in this case a reference to a program location is always required *(Required to connect answers -- See ``CONNECT`` operator)*
+- `IntentSinks`: Intent-sinks are special intents, so they can be described in the same way as intents can be described. However, in this case a reference to a program location is always required *(Required to connect answers -- See ``CONNECT`` operator)*
 - `IntentSources`: Intent-sources represent the counterpart of intent-sinks. An intent-source might be the starting location of an information flow path. They can be described just like intent-sinks and intents with one small but important difference: The reference has to refer to a statement that, for instance, extracts information from an intent. *(Also required to connect answers -- See ``CONNECT`` operator)*
-- `Permissions`: shows which permissions are used by a reference
+- `Permissions`: Shows which permissions are used by a reference
 
 ### Analysis Target
 The analysis target is specified by a chain consisting of the following elements  
@@ -23,7 +23,7 @@ The analysis target is specified by a chain consisting of the following elements
 In such a chain the elements `Statement`, `Method` and `Class` are optional.
 This allows to ask for on-demand properties for certains parts of an app.
 In a complete question we can ask for information inside one target (`IN`) or for information between two targets (`FROM` ... `TO`).
-Furthermore, it can be defined to apply a certain preprocessor on an app before analyzing it.
+Furthermore, a certain preprocessor can be assigned to be apllied before an app is analyzed.
 
 ### Operators
 Any question contained in a query ends with a `?`-symbol. This indirectly refers to the answer which is received by asking this question.
@@ -37,7 +37,7 @@ The filter operator can also be used together with an analysis subject in order 
 
 To identify boundaries of operators, `[` and `]` are used.
 
-It is also possible to define your own (external) operator (see the [configuration tutorial](Configuration)).
+It is also possible to define your own operator (see the [configuration tutorial](Configuration)).
 
 ## Examples
 
@@ -58,9 +58,19 @@ Permissions IN Statement(sendTextMessage(..))->App('A.apk') ?
 ```
 
 Let us assume we got a preprocessor associated with the keyword *TEST*.
-To ask for Intents in a preprocessed verson of *A* we formulate:
+To ask for Intents in a preprocessed version of *A* we formulate:
 ```bash
 Intents IN App('A.apk' | 'TEST') ?
+```
+
+To influence the tool selection a specific tool can be choosen:
+```bash
+Flows IN App('A.apk') USES 'AwesomeDroid' ?
+```
+
+Or the tool with the highest priority for a certain set of features can be selected:
+```bash
+Flows IN App('A.apk') FEATURING 'TEST', 'Awesome' ?
 ```
 
 ### Query Examples

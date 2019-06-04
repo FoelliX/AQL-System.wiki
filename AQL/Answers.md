@@ -118,7 +118,7 @@ To do so, the app's *.apk* file can be specified along with arbitrary hashes to 
 
 The second ``reference`` element's ``type`` attribute is set to "to", thereby we know that the flow ends in this program location.
 Its structure is the same.
-Thereby the flow is fully described.
+Finally, the flow is fully described.
 
 The *attributes* list at the end of the flow description holds one ``attribute``.
 The name-value-pair (*complete = true*) representing this attribute refers to the fact, that this flow is complete -- It leads from a tainted source to a sink.

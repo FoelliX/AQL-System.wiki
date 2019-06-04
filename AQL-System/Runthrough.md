@@ -12,31 +12,30 @@ The following instructions deal with the installation of the AQL-System. Along w
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <config>
-		<androidPlatforms>/path/to/android/platforms/</androidPlatforms>
-		<maxMemory>8</maxMemory>
-		<tools>
-			<tool name="Amandroid" version="1">
-				<priority>1</priority>
-
-				<path>/path/to/Amandroid</path>
+	<androidPlatforms>/path/to/android/platforms/</androidPlatforms>
+	<maxMemory>8</maxMemory>
+	<tools>
+		<tool name="Amandroid" version="1">
+			<priority>1</priority>
+			<execute>
 				<run>/path/to/Amandroid/aqlRun.sh %APP_APK% %MEMORY%</run>
 				<result>/path/to/Amandroid/outputPath/%APP_APK_FILENAME%/result/AppData.txt</result>
-
-				<questions>IntraAppFlows</questions>
 				<instances>0</instances>
 				<memoryPerInstance>4</memoryPerInstance>
-
-				<runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
-				<runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
-			</tool>
-		</tools>
+			</execute>
+			<path>/path/to/Amandroid</path>
+			<questions>IntraAppFlows</questions>
+			<runOnExit>/path/to/BREW/flushMemory.sh</runOnExit>
+			<runOnAbort>/path/to/BREW/killpid.sh %PID%</runOnAbort>
+		</tool>
+	</tools>
 </config>
 ```
   - Adjust the path to the Android SDK’s platforms directory (`<androidPlatforms>/path/to/android/platforms/</androidPlatforms>`)
   - Adjust the path for Amandroid (`<path>/path/to/Amandroid</path>`) (The directory should contain the previously downloaded .jar file.)
   - Use the same path in `<run>` and `<result>`
   - Adjust the path to flushMemory.sh and killpid.sh to the path of the AQL-System in `<runOnExit>` and `<runOnAbort>`.
-  - Lastly adjust `<maxMemory>` and `<memoryPerInstance>`. The latter has to be less than or equal to the first value. Both values are given in gigabytes. (If sufficient memory is provided a tool might be executed multiple times in parallel.)
+  - Lastly adjust `<maxMemory>` and `<memoryPerInstance>`. The latter has to be less than or equal to the first value. Both values are given in gigabytes. (If sufficient memory is provided, a tool might be executed multiple times in parallel.)
 5. Make `flushMemory.sh` and `killpid.sh`, located in the AQL-Systems directory, executeable:
 ```bash
 chmod u+x flushMemory.sh killpid.sh
@@ -68,5 +67,5 @@ Flows IN App('/path/to/DirectLeak1.apk') ?
 ```
 12. Click on *Ask query* *(Green play button on the right in the toolbar)*.
 13. Wait for Amandroid to finish its execution.
-14. View the AQL-Answers in "Viewer" tab (More information about AQL-Answers can be found: [here](Answers))  
+14. View the AQL-Answer in "Viewer" tab (More information about AQL-Answers can be found: [here](Answers))  
 ![viewer](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/viewer.png)

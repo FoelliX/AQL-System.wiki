@@ -1,7 +1,7 @@
 # Configuration
 Any AQL-System has to be configured via an *.xml* file.
 Its structure is described by this [XML Schema Definition file](https://github.com/FoelliX/AQL-System/blob/master/schemas/config.xsd).
-Such a configuration defines a few environmental properties and most importantly which analysis tools, preprocessors, (external) operators and (external) converters are available.
+Such a configuration defines a few environmental properties and most importantly which analysis tools, preprocessors, operators and converters are available in addition to the default operators and converters.
 Any of these is represented by a `<tool>` element inside the configuration file.
 There exists two possibilities to create or edit a configuration:
 - Edit the .xml file directly
@@ -27,22 +27,24 @@ The following code shows a basic, shortened version of a configuration:
 - Inside the `<androidPlatforms>` tag the path to the android platform files has to be specified.
 - The memory element tells the AQL-System how much memory shall be used at most.
 - `<tools>`, `<preprocessors>`, `<operators>` and `<converters>` each contain a list of `<tool>` elements.
-Each `<tool>` element describes one analysis tool, preprocessor, (external) operator or (external) converter, respectively.
+Each `<tool>` element describes one analysis tool, preprocessor, operator or converter, respectively.
 In the following the differences and commonalities of these four are described along with one example for each type.
 
 ### Analysis tools
 ```xml
-<tool name="AwesomeDroid" version="1.3.3.7">
+<tool name="AwesomeDroid" version="1.3.3.7" external="false">
 	<priority>0</priority>
 	<priority feature="TEST">2</priority>
 
-	<path>/path/to/AwesomeDroid</path>
-	<run>/path/to/AwesomeDroid/run.sh %MEMORY% %ANDROID_PLATFORMS% %APP_APK%</run>
-	<result>/path/to/AwesomeDroid/results/%APP_APK_FILENAME%_result.txt</result>
+	<execute>
+		<run>/path/to/AwesomeDroid/run.sh %MEMORY% %ANDROID_PLATFORMS% %APP_APK%</run>
+		<result>/path/to/AwesomeDroid/results/%APP_APK_FILENAME%_result.txt</result>
+		<instances>0</instances>
+		<memoryPerInstance>4</memoryPerInstance>
+	</execute>
 
+	<path>/path/to/AwesomeDroid</path>
 	<questions>IntraAppFlow</questions>
-	<instances>0</instances>
-	<memoryPerInstance>4</memoryPerInstance>
 
 	<runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
 	<runOnSuccess>/path/to/AwesomeDroid/success.sh</runOnSuccess>
@@ -83,13 +85,14 @@ Variables, which can be used in the three previously described elements are:
 - `<instances>`: This element defines how often the associated tool can be executed at the same time.
 - `<memoryPerInstance>`: This tag defines how much memory is required and provided to each instance of the associated tool.
 
-There are four more elements which optionally can be specified, namely `<runOnExit>`, `<runOnSuccess>`, `<runOnFail>` and `<runOnAbort>`.
+There are five more elements which optionally can be specified, namely `<runOnEntry>`, `<runOnExit>`, `<runOnSuccess>`, `<runOnFail>` and `<runOnAbort>`.
 Each refers to a command or a script which will be executed on certain tool events.
+- `<runOnEntry>` is run before a tool is executed.
 - `<runOnExit>` is always run after tool execution or abortion.
 - `<runOnSuccess>` and `<runOnFail>` get executed depending on whether the tool has finished successfully or not.
 - `<runOnAbort>` is run if the tool is aborted.
 
-Variables, which can be used in these four previously described elements in turn are:
+Variables, which can be used in these five previously described elements in turn are:
 
 | Variable 				| Meaning 																				|
 | --------------------- | ------------------------------------------------------------------------------------- |
@@ -98,16 +101,18 @@ Variables, which can be used in these four previously described elements in turn
 
 ### Preprocessors
 ```xml
-<tool name="AwesomePreprocessor" version="1.3.3.8">
+<tool name="AwesomePreprocessor" version="1.3.3.8" external="false">
 	<priority>0</priority>
 
-	<path>/path/to/AwesomePreprocessor</path>
-	<run>/path/to/AwesomePreprocessor/run.sh %APP_APK%</run>
-	<result>/path/to/AwesomePreprocessor/results/%APP_APK_FILENAME%_preprocessed.apk</result>
+	<execute>
+		<run>/path/to/AwesomePreprocessor/run.sh %APP_APK%</run>
+		<result>/path/to/AwesomePreprocessor/results/%APP_APK_FILENAME%_preprocessed.apk</result>
+		<instances>0</instances>
+		<memoryPerInstance>4</memoryPerInstance>
+	</execute>
 
+	<path>/path/to/AwesomePreprocessor</path>
 	<questions>TEST</questions>
-	<instances>0</instances>
-	<memoryPerInstance>4</memoryPerInstance>
 
 	<runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
 	<runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
@@ -119,16 +124,18 @@ In the above example only one keyword is assigned (`TEST`).
 
 ### Operators
 ```xml
-<tool name="AwesomeOperator" version="1.3.3.9">
+<tool name="AwesomeOperator" version="1.3.3.9" external="false">
 	<priority>0</priority>
 
-	<path>/path/to/AwesomeOperator</path>
-	<run>/path/to/AwesomeOperator/run.sh %ANSWERS%</run>
-	<result>/path/to/AwesomeOperator/results/%ANSWERSHASH%.xml</result>
+	<execute>
+		<run>/path/to/AwesomeOperator/run.sh %ANSWERS%</run>
+		<result>/path/to/AwesomeOperator/results/%ANSWERSHASH%.xml</result>
+		<instances>1</instances>
+		<memoryPerInstance>4</memoryPerInstance>
+	</execute>
 
+	<path>/path/to/AwesomeOperator</path>
 	<questions>CONNECT(*)</questions>
-	<instances>1</instances>
-	<memoryPerInstance>4</memoryPerInstance>
 
 	<runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
 	<runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
@@ -136,6 +143,7 @@ In the above example only one keyword is assigned (`TEST`).
 ```
 Operators are specified the same way as analysis tools with a few exceptions:
 - The variables which can be used in `<path>`, `<run>` and `<result>` are:
+
 | Variable 				| Meaning 																				|
 | --------------------- | ------------------------------------------------------------------------------------- |
 | %ANSWERS% 			| Input AQL-Answer files separated by " "												|
@@ -145,27 +153,31 @@ Operators are specified the same way as analysis tools with a few exceptions:
 | %PID%					| The tools process ID during execution													|
 
 - The `<questions>` element refers to the operators name and specifies its number of parameters  
-  In the example `CONNECT(*)` tells us that the default `CONNECT` operator gets overwritten by an external operator which takes arbitrary many (`*`) AQL-Answers as input.
+  In the example `CONNECT(*)` tells us that the default `CONNECT` operator gets overwritten by an operator which takes arbitrary many (`*`) AQL-Answers as input.
 
 ### Converters
 ```xml
-<tool name="AwesomeDroidConverter" version="1.3.3.7">
-	<path>/path/to/AwesomeDroidConverter</path>
-	<run>/path/to/AwesomeDroidConverter/run.sh %RESULT_FILE% results/%APP_APK_FILENAME%.xml</run>
-	<result>/path/to/AwesomeDroidConverter/results/%APP_APK_FILENAME%.xml</result>
+<tool name="AwesomeDroidConverter" version="1.3.3.7" external="false">
+	<execute>
+		<run>/path/to/AwesomeDroidConverter/run.sh %RESULT_FILE% results/%APP_APK_FILENAME%.xml</run>
+		<result>/path/to/AwesomeDroidConverter/results/%APP_APK_FILENAME%.xml</result>
+		<instances>0</instances>
+		<memoryPerInstance>4</memoryPerInstance>
+	</execute>
 
+	<path>/path/to/AwesomeDroidConverter</path>
 	<questions>AwesomeDroid</questions>
-	<instances>0</instances>
-	<memoryPerInstance>4</memoryPerInstance>
 </tool>
 ```
 Converters again are specified the same way as analysis tools with some exceptions:
 - One additional variable can be used in `<path>` and `<run>`:
+
 | Variable 				| Meaning 										|
 | --------------------- | --------------------------------------------- |
 | %RESULT_FILE%			| Result file of the associated analysis tool	|
+
 - The `<questions>` element in this case refers to the analysis tools (separated by `,`) associated with this converter. (In the example only `AwesomeDroid` is associated.)
-- The elements `<runOnExit>`, `<runOnSuccess>`, `<runOnFail>` and `<runOnAbort>` are not supported for converters, yet.
+- The elements `<runOnEntry>`, `<runOnExit>`, `<runOnSuccess>`, `<runOnFail>` and `<runOnAbort>` are not supported for converters, yet.
 
 ### Complete Example
 ```xml
@@ -174,65 +186,73 @@ Converters again are specified the same way as analysis tools with some exceptio
     <androidPlatforms>path/to/android/platforms</androidPlatforms>
     <maxMemory>8</maxMemory>
     <tools>
-        <tool name="AwesomeDroid" version="1.3.3.7">
+        <tool name="AwesomeDroid" version="1.3.3.7" external="false">
             <priority>0</priority>
             <priority feature="TEST">2</priority>
             <path>/path/to/AwesomeDroid</path>
-            <run>/path/to/AwesomeDroid/run.sh %MEMORY% %ANDROID_PLATFORMS% %APP_APK%</run>
+            <execute>
+				<run>/path/to/AwesomeDroid/run.sh %MEMORY% %ANDROID_PLATFORMS% %APP_APK%</run>
+				<result>/path/to/AwesomeDroid/results/%APP_APK_FILENAME%_result.txt</result>
+				<instances>0</instances>
+				<memoryPerInstance>4</memoryPerInstance>
+			</execute>
             <runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
             <runOnSuccess>/path/to/AwesomeDroid/success.sh</runOnSuccess>
             <runOnFail>/path/to/AwesomeDroid/fail.sh</runOnFail>
             <runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
-            <result>/path/to/AwesomeDroid/results/%APP_APK_FILENAME%_result.txt</result>
             <questions>IntraApp</questions>
-            <instances>0</instances>
-            <memoryPerInstance>4</memoryPerInstance>
         </tool>
     </tools>
     <preprocessors>
-        <tool name="AwesomePreprocessor" version="1.3.3.8">
+        <tool name="AwesomePreprocessor" version="1.3.3.8" external="false">
             <priority>0</priority>
             <path>/path/to/AwesomePreprocessor</path>
-            <run>/path/to/AwesomePreprocessor/run.sh %APP_APK%</run>
+            <execute>
+				<run>/path/to/AwesomePreprocessor/run.sh %APP_APK%</run>
+				<result>/path/to/AwesomePreprocessor/results/%APP_APK_FILENAME%_preprocessed.apk</result>
+				<instances>0</instances>
+				<memoryPerInstance>4</memoryPerInstance>
+			</execute>
             <runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
             <runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
-            <result>/path/to/AwesomePreprocessor/results/%APP_APK_FILENAME%_preprocessed.apk</result>
             <questions>TEST</questions>
-            <instances>0</instances>
-            <memoryPerInstance>4</memoryPerInstance>
         </tool>
     </preprocessors>
     <operators>
-        <tool name="AwesomeOperator" version="1.3.3.9">
+        <tool name="AwesomeOperator" version="1.3.3.9" external="false">
             <priority>0</priority>
             <path>/path/to/AwesomeOperator</path>
-            <run>/path/to/AwesomeOperator/run.sh %ANSWERS%</run>
+            <execute>
+				<run>/path/to/AwesomeOperator/run.sh %ANSWERS%</run>
+				<result>/path/to/AwesomeOperator/results/%ANSWERSHASH%.xml</result>
+				<instances>1</instances>
+				<memoryPerInstance>4</memoryPerInstance>
+			</execute>
             <runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
             <runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
-            <result>/path/to/AwesomeOperator/results/%ANSWERSHASH%.xml</result>
             <questions>CONNECT(*)</questions>
-            <instances>1</instances>
-            <memoryPerInstance>4</memoryPerInstance>
         </tool>
     </operators>
     <converters>
-        <tool name="AwesomeDroidConverter" version="1.3.3.7">
+        <tool name="AwesomeDroidConverter" version="1.3.3.7" external="false">
             <path>/path/to/AwesomeDroidConverter</path>
-            <run>/path/to/AwesomeDroidConverter/run.sh %RESULT_FILE% results/%APP_APK_FILENAME%.xml</run>
-            <result>/path/to/AwesomeDroidConverter/results/%APP_APK_FILENAME%.xml</result>
+            <execute>
+				<run>/path/to/AwesomeDroidConverter/run.sh %RESULT_FILE% results/%APP_APK_FILENAME%.xml</run>
+				<result>/path/to/AwesomeDroidConverter/results/%APP_APK_FILENAME%.xml</result>
+				<instances>0</instances>
+				<memoryPerInstance>4</memoryPerInstance>
+			</execute>
             <questions>AwesomeDroid</questions>
-            <instances>0</instances>
-            <memoryPerInstance>4</memoryPerInstance>
         </tool>
     </converters>
 </config>
 ```
 
 ## Option 2: Use the Config Wizard
-You find the *ConfigWizard* in the *Help* menu.  
+You find the *ConfigWizard* in the *Help* menu of the GUI.  
 Alternatively you can launch it as follows:
 ```bash
-java -jar AQL-System-1.1.1 -cw
+java -jar AQL-System-1.2.0 -cw
 ```
 The screenshot below shows the Config Wizard.
 All elements explained before can easily be edited here as well.

@@ -10,5 +10,9 @@
     * [Configuration](Configuration)
     * [Query execution](Query_execution)
     * [Add your tools](Add_tools)
+
+  
+* **[AQL-System 1.2.0](AQL-System)**
+	* [Configuration Upgrades](Configuration_Upgrades)
 ---
 * **[FAQ](FAQ)**
