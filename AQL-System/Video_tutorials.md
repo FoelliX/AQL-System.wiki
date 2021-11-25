@@ -8,7 +8,7 @@ All filepaths in the videos are relative to the authors system.
 ## Video 00: Configuring an AQL-System
 In this video it is explained how to configure an AQL-System that uses an AQL-WebService as tool provider. With this configuration everything shown in all the videos below can be done.
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_00.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_00.mp4)
 
 - AQL-System (2.0.0 or newer) [[Download]](https://github.com/FoelliX/AQL-System/releases)
 - Configuration Wiki Page [[Link]](https://github.com/FoelliX/AQL-System/wiki/Configuration)
@@ -32,7 +32,7 @@ In this video it is explained how to configure an AQL-System that uses an AQL-We
 ## Video 01: Inter-App Taint Analysis
 This video explains how to build a first cooperative analysis. In this case an inter-app taint analysis is constructed.
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_01.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_01.mp4)
 
 - 1st AQL-System example `SIMApp.apk` [[Download]](https://github.com/FoelliX/AQL-System/blob/master/examples/scenarios/simsms/SIMApp.apk)
 - 2nd AQL-System example `SMSApp.apk` [[Download]](https://github.com/FoelliX/AQL-System/blob/master/examples/scenarios/simsms/SMSApp.apk)
@@ -43,7 +43,7 @@ Find out how to build a bigger cooperative analysis in this video.
 (*Remark 1:* When explaining the query for AppB it should be "native code" not "reflection".)  
 (*Remark 2:* Functionalities explained in detail in Video 05 are already used in this video. Feel free to watch video 05 first.)
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_02.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_02.mp4)
 
 - 1st CoDiDroid example `AppA.apk` [[Download]](https://github.com/FoelliX/CoDiDroid/blob/master/example/AppA.apk)
 - 2nd CoDiDroid example `AppB.apk` [[Download]](https://github.com/FoelliX/CoDiDroid/blob/master/example/AppB.apk)
@@ -54,7 +54,7 @@ The first attempt presented to reduce false positives found by an analysis is ba
 The video shows how to use a slicer in a query.  
 (*Remark:* Functionalities explained in detail in Video 05 are already used in this video. Feel free to watch video 05 first.)
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_03.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_03.mp4)
 
 - Jicer example `debugJicerRunEx_new.apk` [[Download]](https://github.com/FoelliX/Jicer/blob/master/example/debugJicerRunEx_new.apk)
 
@@ -62,7 +62,7 @@ The video shows how to use a slicer in a query.
 For this seconds attempt we will use a second analysis tool to double check our results.  
 (*Remark:* When speaking about the empty result of "FlowDroid", "HornDroid" was actually meant.)
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_04.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_04.mp4)
 
 - DroidBench app `DirectLeak1.apk` [[Download]](https://github.com/secure-software-engineering/DroidBench/blob/develop/apk/AndroidSpecific/DirectLeak1.apk)
 - DroidBench app `Merge1.apk` [[Download]](https://github.com/secure-software-engineering/DroidBench/blob/develop/apk/Aliasing/Merge1.apk)
@@ -72,7 +72,7 @@ For this seconds attempt we will use a second analysis tool to double check our 
 This video explains how to use custom variable, for example, custom sources and sinks computed at the time of analysis.  
 (*Remark:* "Next video" refers to Video 02.)
 
-<center><video src="https://FoelliX.de/videos/tutorials/AQL/video_05.mp4" poster="https://FoelliX.de/videos/tutorials/AQL/splash.png" controls="controls" style="width: 561px"></video></center>
+[![Video](https://FoelliX.de/videos/tutorials/AQL/splash.png)](https://FoelliX.de/videos/tutorials/AQL/video_05.mp4)
 
 - (Custom) Variables Wiki Page [[Link]](https://github.com/FoelliX/AQL-System/wiki/Variables)
 - Mock-up Sources and Sinks file `LOCtoSMS.txt` [[Download]](https://FoelliX.de/videos/tutorials/AQL/LOCtoSMS.txt)
