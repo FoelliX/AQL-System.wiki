@@ -13,9 +13,10 @@ The following instructions deal with the installation of the AQL-System. Along w
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <config>
 	<androidPlatforms>/path/to/android/platforms/</androidPlatforms>
+	<androidBuildTools>/path/to/android/buildTools</androidBuildTools>
 	<maxMemory>8</maxMemory>
 	<tools>
-		<tool name="Amandroid" version="1">
+		<tool name="Amandroid" version="312">
 			<priority>1</priority>
 			<execute>
 				<run>/path/to/Amandroid/aqlRun.sh %APP_APK% %MEMORY%</run>
@@ -25,18 +26,20 @@ The following instructions deal with the installation of the AQL-System. Along w
 			</execute>
 			<path>/path/to/Amandroid</path>
 			<questions>IntraAppFlows</questions>
-			<runOnExit>/path/to/BREW/flushMemory.sh</runOnExit>
-			<runOnAbort>/path/to/BREW/killpid.sh %PID%</runOnAbort>
+			<runOnExit>/path/to/AQL-System/flushMemory.sh</runOnExit>
+			<runOnAbort>/path/to/AQL-System/killpid.sh %PID%</runOnAbort>
 		</tool>
 	</tools>
 </config>
 ```
-  - Adjust the path to the Android SDK’s platforms directory (`<androidPlatforms>/path/to/android/platforms/</androidPlatforms>`)
-  - Adjust the path for Amandroid (`<path>/path/to/Amandroid</path>`) (The directory should contain the previously downloaded .jar file.)
-  - Use the same path in `<run>` and `<result>`
-  - Adjust the path to flushMemory.sh and killpid.sh to the path of the AQL-System in `<runOnExit>` and `<runOnAbort>`.
-  - Lastly adjust `<maxMemory>` and `<memoryPerInstance>`. The latter has to be less than or equal to the first value. Both values are given in gigabytes. (If sufficient memory is provided, a tool might be executed multiple times in parallel.)
-5. Make `flushMemory.sh` and `killpid.sh`, located in the AQL-Systems directory, executeable:
+  - Adjust the configuration:
+  	- *1:* Adjust the path to your Android SDK’s platforms directory (`<androidPlatforms>/path/to/android/platforms/</androidPlatforms>`)
+	- *2 (Optional):* The build tools are not required here, still feel free to adjust the respective path as well (`<androidBuildTools>/path/to/android/buildTools</androidBuildTools>`)
+  	- *3:* Adjust the path for Amandroid (`<path>/path/to/Amandroid</path>`) (The directory should contain the previously downloaded .jar file.)
+  	- *4:* Use the same path in `<run>` and `<result>`
+  	- *5:* Adjust the path to flushMemory.sh and killpid.sh to the path of the AQL-System in `<runOnExit>` and `<runOnAbort>`.
+  	- *6:* Lastly adjust `<maxMemory>` and `<memoryPerInstance>`. The latter has to be less than or equal to the first value. Both values are given in gigabytes. (If sufficient memory is provided, a tool might be executed multiple times in parallel.)
+5. Make sure `flushMemory.sh` and `killpid.sh`, located in the AQL-Systems directory, are executeable:
 ```bash
 chmod u+x flushMemory.sh killpid.sh
 ```
@@ -61,11 +64,11 @@ chmod u+x aqlRun.sh
 cd /path/to/AQL-System
 java -jar AQL-System-1.1.1.jar -config config_amandroid.xml -d detailed -gui
 ```
-11. Type in a query:
+11. Type in the query (do not forget to adjust the contained path `/path/to/DirectLeak1.apk`):
 ```bash
 Flows IN App('/path/to/DirectLeak1.apk') ?
 ```
-12. Click on *Ask query* *(Green play button on the right in the toolbar)*.
+12. Click on *Ask query* (Green play button on the right in the toolbar).
 13. Wait for Amandroid to finish its execution.
 14. View the AQL-Answer in "Viewer" tab (More information about AQL-Answers can be found: [here](Answers))  
 ![viewer](https://raw.githubusercontent.com/wiki/FoelliX/AQL-System/images/viewer.png)

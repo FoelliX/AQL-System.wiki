@@ -1,4 +1,8 @@
 # AQL-Question Grammar
+The grammar on this page was **not updated after version 1.2.0**.  
+The up-to-date grammar can be found in the JavaCC grammar file: [QuestionGrammar.jj](https://github.com/FoelliX/AQL-System/blob/master/src/de/foellix/aql/datastructure/handler/QuestionGrammar.jj)
+
+---
 
 ||||
 |-|-|-|
