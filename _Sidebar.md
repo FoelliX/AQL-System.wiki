@@ -18,4 +18,4 @@
 
 ---
 
-* **[Changelog](changelog)**
+* **[Changelog](Changelog)**

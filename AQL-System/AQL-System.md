@@ -17,4 +17,4 @@ The AQL-System takes AQL-Queries as input and outputs AQL-Answers.
 
 ---
 
-[Changelog](../Changelog)
+[Changelog](Changelog)
